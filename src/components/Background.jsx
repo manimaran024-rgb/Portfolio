@@ -1,18 +1,8 @@
-import { useEffect, useState, useMemo } from "react";
-import Particles, { initParticlesEngine } from "@tsparticles/react";
+import { useMemo } from "react";
+import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 
 const Background = () => {
-  const [init, setInit] = useState(false);
-
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      await loadSlim(engine);
-    }).then(() => {
-      setInit(true);
-    });
-  }, []);
-
   const options = useMemo(
     () => ({
       background: {
@@ -86,17 +76,15 @@ const Background = () => {
     [],
   );
 
-  if (init) {
-    return (
+  return (
+    <ParticlesProvider init={loadSlim}>
       <Particles
         id="tsparticles"
         options={options}
         className="fixed inset-0 -z-10"
       />
-    );
-  }
-
-  return <></>;
+    </ParticlesProvider>
+  );
 };
 
 export default Background;
